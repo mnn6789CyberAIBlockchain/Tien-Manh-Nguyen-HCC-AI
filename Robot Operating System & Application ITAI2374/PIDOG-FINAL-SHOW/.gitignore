@@ -1,0 +1,34 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Backups and temporary files
+backups/
+*.pre*
+*.bak
+*.tmp
+*.log
+
+# Archives and operating-system files
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git
+.git/

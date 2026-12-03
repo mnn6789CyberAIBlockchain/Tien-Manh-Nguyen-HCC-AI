@@ -224,21 +224,86 @@ class PiDogController:
     # SPECIAL ACTIONS
     # =================================================
 
-    def push_up(self, speed=110, repetitions=1):
+    def _run_preset(self, name, **kwargs):
 
-        self.action(
-            "push_up",
-            speed=speed,
-            step_count=repetitions
+        allowed = {
+            "high_five", "hand_shake", "bark", "howling",
+            "scratch", "push_up", "stretch", "shake_head"
+        }
+
+        if name not in allowed:
+            print(f"Blocked unsupported preset: {name}")
+            return False
+
+        if self.simulation:
+            self._simulate(f"Preset trick: {name} | {kwargs}")
+            return True
+
+        try:
+            from pidog import preset_actions
+
+            print(f"🐶 Performing trick: {name}")
+            routine = getattr(preset_actions, name)
+            routine(self.dog, **kwargs)
+            self.dog.wait_all_done()
+            return True
+
+        except Exception as error:
+            print(f"⚠️ Preset trick error ({name}): {error}")
+            return False
+
+
+    def push_up(self, speed=80, repetitions=1):
+
+        # The preset routine performs one push-up sequence.
+        for _ in range(max(1, min(int(repetitions), 2))):
+            if not self._run_preset(
+                "push_up",
+                speed=max(40, min(int(speed), 100))
+            ):
+                return False
+        return True
+
+
+    def high_five(self):
+
+        return self._run_preset("high_five")
+
+
+    def hand_shake(self):
+
+        return self._run_preset("hand_shake")
+
+
+    def bark(self, volume=80):
+
+        return self._run_preset(
+            "bark",
+            volume=max(0, min(int(volume), 100))
         )
 
 
-    def high_five(self, speed=100):
+    def howl(self, volume=80):
 
-        self.action(
-            "high_five",
-            speed=speed
+        return self._run_preset(
+            "howling",
+            volume=max(0, min(int(volume), 100))
         )
+
+
+    def scratch(self):
+
+        return self._run_preset("scratch")
+
+
+    def stretch(self):
+
+        return self._run_preset("stretch")
+
+
+    def shake_head(self):
+
+        return self._run_preset("shake_head")
 
 
     # =================================================
@@ -269,7 +334,8 @@ class PiDogController:
 
             # Use the PiDog head movement API.
             self.dog.head_move(
-                [yaw, roll, pitch],
+                [[yaw, roll, pitch]],
+                immediately=True,
                 speed=speed
             )
 

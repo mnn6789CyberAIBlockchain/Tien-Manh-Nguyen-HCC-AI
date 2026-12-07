@@ -1,0 +1,17 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Private workout history
+workout_history.json
+
+# Environment secrets
+.env
+
+# VS Code local settings
+.vscode/
